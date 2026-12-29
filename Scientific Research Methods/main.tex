@@ -1,0 +1,208 @@
+\documentclass[12pt,a4paper,oneside]{report}
+% !TEX program = xelatex
+\usepackage{fix-cm}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[vietnamese]{babel}
+\usepackage[left=3.5cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1cm}
+\usepackage{graphicx,float,booktabs,longtable,tabularx,amsmath,enumitem,array}
+\usepackage{tocloft}
+\DeclareMathSizes{13}{12}{8}{6}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\renewcommand{\thesection}{\thechapter.\arabic{section}.}
+\renewcommand{\thesubsection}{\thechapter.\arabic{section}.\arabic{subsection}.}
+
+\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchappagefont}{\normalfont}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchappresnum}{Chương~}
+\renewcommand{\cftchapaftersnum}{:\hspace{0.5em}}
+\setlength{\cftchapnumwidth}{3cm}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH ẢNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+\graphicspath{{eda/}{results/}}
+\makeatletter
+\newcommand{\continuouslistoftables}{%
+    \chapter*{\listtablename}%
+    \addcontentsline{toc}{chapter}{Danh mục bảng biểu}%
+    \begingroup
+    \let\addvspace\@gobble
+    \@starttoc{lot}%
+    \endgroup
+}
+\newcommand{\continuouslistoffigures}{%
+    \chapter*{\listfigurename}%
+    \addcontentsline{toc}{chapter}{Danh mục hình ảnh}%
+    \begingroup
+    \let\addvspace\@gobble
+    \@starttoc{lof}%
+    \endgroup
+}
+\makeatother
+\begin{document}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH ẢNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
+
+%---------------- BÌA ----------------
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\fontsize{13pt}{18pt}\selectfont
+\begin{center}
+    {\bfseries\Large ỦY BAN NHÂN DÂN TP. HỒ CHÍ MINH\\TRƯỜNG ĐẠI HỌC SÀI GÒN}\\
+    \vspace*{2cm} {\bfseries\huge TIỂU LUẬN MÔN HỌC}
+    \vspace*{0.5cm} \textbf{PHƯƠNG PHÁP NGHIÊN CỨU KHOA HỌC CHO KHDL\\
+    Mã MH: 858025} \\
+    \vspace*{2cm} {\bfseries\huge ỨNG DỤNG HỌC MÁY TRONG DỰ BÁO NỢ NGỦ TỪ THÓI QUEN SINH HOẠT VÀ SỬ DỤNG THIẾT BỊ SỐ} \\
+    \vspace*{2.5cm}
+
+    \begin{tabbing}
+        \hspace*{2cm} {\large DANH SÁCH NHÓM: 12} \\
+
+        \hspace*{4cm} {\large 1 Trần Quốc Hoàng} \ \ \ \ \ DDU1231 \\
+
+        \hspace*{4cm} {\large 2 Phan Trần Hữu Tấn} \ \ \ \ \ DDU1231 \\
+
+        \hspace*{2cm} \textbf{\large GIẢNG VIÊN GIẢNG DẠY:} ThS. Trương Hoàng Huy \\
+    \end{tabbing}
+
+    \vfill
+    \begin{center}
+        {\bfseries Thành phố Hồ Chí Minh \\ 2026}
+    \end{center}
+\end{center}
+\end{titlepage}
+\newpage
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+\chapter*{LỜI CAM ĐOAN}
+\phantomsection
+\addcontentsline{toc}{chapter}{Lời cam đoan}
+Nhóm cam đoan báo cáo được thực hiện phục vụ học tập và nghiên cứu trong khuôn khổ môn học Phương pháp nghiên cứu khoa học cho Khoa học dữ liệu. Các nguồn tài liệu sử dụng được trích dẫn trong bài. Kết quả, bảng biểu và hình ảnh được xây dựng từ quá trình phân tích thực nghiệm của nhóm; nhóm chịu trách nhiệm về tính trung thực của nội dung do mình thực hiện.
+\clearpage
+
+\chapter*{LỜI CẢM ƠN}
+\phantomsection
+\addcontentsline{toc}{chapter}{Lời cảm ơn}
+Lời nói đầu tiên cho nhóm em xin trân trọng gửi lời cảm ơn chân thành và sự kính trọng tới Thầy, Thạc sĩ Trương Hoàng Huy, đã tận tình giảng dạy và hướng dẫn chúng em trong suốt quá trình học tập, cũng như hỗ trợ nhóm em thực hiện bài tiểu luận này.
+
+Chúng em cũng xin chân thành gửi lời cảm ơn tới Trường Đại học Sài Gòn và Khoa Toán - Ứng dụng đã tạo điều kiện để chúng em có được cơ hội tiếp cận, học hỏi và ứng dụng các kiến thức về Phương pháp nghiên cứu khoa học cho Khoa học dữ liệu vào thực tế.
+
+Trong quá trình thực hiện, mặc dù nhóm đã cố gắng nghiên cứu và hoàn thiện bài làm, nhưng do kiến thức và kinh nghiệm còn hạn chế, bài tiểu luận khó tránh khỏi những thiếu sót. Chúng em rất mong nhận được sự thông cảm và những góp ý quý báu từ Thầy để có thể hoàn thiện hơn trong tương lai.
+Chúng em xin chân thành cảm ơn Thầy đã tạo điều kiện cho chúng em được vận dụng các kiến thức mình đã được học trong lớp vào thực hành thông qua bài tiểu luận này!
+\clearpage
+
+\chapter*{TÓM TẮT CỦA TIỂU LUẬN}
+\phantomsection
+\addcontentsline{toc}{chapter}{Tóm tắt của tiểu luận}
+Đề tài phân loại nhãn \texttt{sleep\_debt\_category} trên bộ dữ liệu Kaggle \textit{Sleep Debt \& Screen Time: Late Night Phone Habits} gồm 8.500 bản ghi mô phỏng và 18 thuộc tính. Từ bốn câu hỏi nghiên cứu, nghiên cứu vừa phân tích khám phá các nhóm biến hành vi, thói quen và chỉ số giấc ngủ, vừa huấn luyện mô hình học máy chỉ từ nhóm đặc trưng hành vi điện thoại và thói quen sinh hoạt.
+
+Các nhóm đặc trưng được so sánh bằng Stratified 5-fold CV trên tập huấn luyện (80\%) và dò siêu tham số bằng Stratified 3-fold CV. Theo tiêu chí Accuracy tổng thể, mô hình kết hợp TN3 Logistic Regression (\(C=10\), \texttt{class\_weight=None}) đạt Accuracy CV \(0{,}6797\pm0{,}0146\) và Accuracy holdout (1.700 mẫu) là \(0{,}6924\) (Macro-F1 \(0{,}6433\), 95\% CI bootstrap phân tầng \([0{,}6158; 0{,}6716]\)), cao hơn baseline Dummy prior (Accuracy \(0{,}5253\), Macro-F1 \(0{,}1722\)). Lớp \textit{Severe Sleep Debt} đạt Precision \(0{,}7708\) nhưng Recall \(0{,}5736\), cho thấy còn bỏ sót nhiều mẫu của lớp này khi tối ưu Accuracy trên dữ liệu mất cân bằng.
+
+Do dữ liệu mô phỏng và holdout đã được xem trong quá trình phát triển, kết quả chỉ mang tính khám phá và cần đánh giá trên dữ liệu độc lập trước khi ứng dụng.
+
+\vspace{0.4cm}
+\noindent\textbf{Từ khóa:} dữ liệu mô phỏng, điện thoại trước khi ngủ, nợ ngủ, học máy, kiểm định holdout.
+\clearpage
+
+\chapter*{DANH MỤC CÁC CHỮ VIẾT TẮT}
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh mục các chữ viết tắt}
+\begin{longtable}{>{\raggedright\arraybackslash}m{2.4cm}>{\raggedright\arraybackslash}m{4.2cm}>{\raggedright\arraybackslash}m{7cm}}
+\toprule
+\multicolumn{1}{>{\centering\arraybackslash}m{2.4cm}}{\textbf{Ký hiệu}} & \multicolumn{1}{>{\centering\arraybackslash}m{4.2cm}}{\textbf{Diễn giải}} & \multicolumn{1}{>{\centering\arraybackslash}m{7cm}}{\textbf{Ý nghĩa}} \\
+\midrule
+\endfirsthead
+\toprule
+\multicolumn{1}{>{\centering\arraybackslash}m{2.4cm}}{\textbf{Ký hiệu}} & \multicolumn{1}{>{\centering\arraybackslash}m{4.2cm}}{\textbf{Diễn giải}} & \multicolumn{1}{>{\centering\arraybackslash}m{7cm}}{\textbf{Ý nghĩa}} \\
+\midrule
+\endhead
+CI & Confidence Interval & Khoảng giá trị dùng để biểu diễn độ bất định của ước lượng thống kê. \\
+CV & \mbox{Cross-validation} & Chia dữ liệu thành các phần để huấn luyện và đánh giá mô hình luân phiên. \\
+EDA & Exploratory Data Analysis & Phân tích dữ liệu ban đầu bằng thống kê và biểu đồ để nhận diện cấu trúc, chất lượng và mẫu hình. \\
+F1 & F1-score & Trung bình điều hòa của Precision và Recall. \\
+KHDL & Khoa học dữ liệu & Lĩnh vực kết hợp thống kê, lập trình và kiến thức miền để phân tích dữ liệu. \\
+MAE & Mean Absolute Error & Trung bình độ lớn sai khác tuyệt đối giữa giá trị dự đoán và giá trị thực. \\
+ML & Machine Learning & Phương pháp để mô hình học mẫu hình từ dữ liệu nhằm dự đoán hoặc phân loại. \\
+REM & Rapid Eye Movement & Giai đoạn ngủ chuyển động mắt nhanh, một pha trong chu kỳ ngủ. \\
+RF & Random Forest & Mô hình tổ hợp nhiều cây quyết định để tạo dự đoán ổn định hơn cây đơn. \\
+RQ & Research Question & Câu hỏi nghiên cứu định hướng các phân tích và đánh giá trong đề tài. \\
+SHAP & SHapley Additive exPlanations & Phương pháp giải thích dự đoán bằng cách ước lượng đóng góp của từng đặc trưng. \\
+TN & Thử nghiệm & Ký hiệu các nhóm đặc trưng TN1--TN4 trong so sánh mô hình. \\
+\bottomrule
+\end{longtable}
+\clearpage
+
+\continuouslistoftables\clearpage
+\continuouslistoffigures\clearpage
+\tableofcontents\clearpage
+\pagenumbering{arabic}
+
+
+\input{chapters/chapter1_introduction}
+\input{chapters/chapter2_literature}
+\input{chapters/chapter3_eda}
+\input{chapters/chapter4_modeling}
+\input{chapters/chapter5_conclusion}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\bibliographystyle{unsrtnat}
+{\raggedright\bibliography{references}}
+
+\clearpage
+\chapter*{PHỤ LỤC}
+\phantomsection
+\addcontentsline{toc}{chapter}{PHỤ LỤC}
+\setcounter{section}{0}
+\renewcommand{\thesection}{P.\arabic{section}.}
+\renewcommand{\thesubsection}{P.\arabic{section}.\arabic{subsection}.}
+\renewcommand{\theHsection}{P.\arabic{section}}
+\renewcommand{\theHsubsection}{P.\arabic{section}.\arabic{subsection}}
+\section{Mô tả dữ liệu và nhóm đặc trưng}
+Tệp đầu vào là \texttt{data/screentime\_to\_sleep\_debt.csv} gồm 8.500 bản ghi và 18 thuộc tính, nhãn của bộ dữ liệu gồm \textit{Optimal Recovery}, \textit{Mild Deficit}, \textit{Moderate Debt} và \textit{Severe Sleep Debt}. Mô hình đã loại bỏ \texttt{user\_id}, các chỉ số giấc ngủ/mệt mỏi và các biến nhân khẩu học.
+
+Các nhóm đặc trưng gồm:
+\begin{itemize}
+    \item TN1 (điện thoại): \texttt{bedtime\_\allowbreak phone\_\allowbreak minutes}, \texttt{primary\_\allowbreak bedtime\_\allowbreak app},\\
+    \hspace*{0.5cm}\texttt{screen\_\allowbreak brightness\_\allowbreak pct}, \texttt{blue\_\allowbreak light\_\allowbreak filter\_\allowbreak active}.
+    \item TN2 (thói quen): \texttt{caffeine\_\allowbreak post\_\allowbreak 5pm\_\allowbreak mg},\\
+    \hspace*{0.5cm}\texttt{physical\_\allowbreak activity\_\allowbreak min}, \texttt{chronotype}.
+    \item TN3: kết hợp TN1 và TN2; đạt Accuracy CV cao nhất.
+    \item TN4: ablation bỏ \texttt{primary\_\allowbreak bedtime\_\allowbreak app},\\
+    \hspace*{0.5cm}\texttt{screen\_\allowbreak brightness\_\allowbreak pct} và \texttt{blue\_\allowbreak light\_\allowbreak filter\_\allowbreak active} khỏi TN3.
+\end{itemize}
+
+\section{Quy trình tái lập thực nghiệm}
+
+Thực nghiệm dùng chia 80/20 phân tầng theo nhãn với \texttt{random\_state=42}; Stratified 5-fold CV chọn ứng viên và Stratified 3-fold CV dò siêu tham số trên tập train. Tiền xử lý đặt trong pipeline: median imputation và \texttt{StandardScaler} cho biến số; most-frequent imputation và one-hot encoding cho biến phân loại.
+
+Mô hình được chọn là Logistic Regression với \texttt{class\_weight=None}, \texttt{max\_iter=2000} và \(C=10\), dò trên lưới \(C\in\{0{,}1; 1; 10; 100\}\). Mô hình đạt Accuracy CV vòng dò \(0{,}6799\) trên môi trường Python 3.13.7 và scikit-learn 1.7.2. Holdout đã được xem trong quá trình phát triển nên cần dữ liệu độc lập cho đánh giá xác nhận.
+\end{document}

@@ -1,0 +1,22 @@
+\chapter[Kết luận và kiến nghị]{KẾT LUẬN VÀ KIẾN NGHỊ}
+
+\section{Kết luận của đề tài}
+
+Đề tài phân loại nhãn \texttt{sleep\_debt\_category} trên bộ dữ liệu mô phỏng, không đo lường hoặc chẩn đoán nợ ngủ thực tế. Với mục tiêu tối ưu tỷ lệ dự đoán đúng tổng thể, TN3 Logistic Regression (\(C=10\), \texttt{class\_weight=None}) được chọn theo Accuracy CV, đạt \(0{.}6797\pm0{.}0146\) (CV) và \(0{.}6924\) trên holdout (baseline \(0{.}5249\) và \(0{.}5253\)), cùng Macro-F1 holdout \(0{.}6433\) (95\% CI: \([0{.}6158;\ 0{.}6716]\)).
+
+\begin{itemize}
+    \item RQ1: Thời lượng dùng điện thoại tương quan thuận với độ trễ vào giấc (\(\rho = 0{.}8296\)) và nghịch với tổng thời gian ngủ (\(\rho = -0{.}5254\)); tỷ lệ nhãn \textit{Severe} tăng từ 0.15\% (0-30 phút) lên 54.86\% (trên 120 phút), còn bộ lọc ánh sáng xanh và độ sáng chỉ có chênh lệch nhỏ trên pha ngủ.
+    \item RQ2: Tỷ lệ nhãn \textit{Severe} khác biệt theo thói quen và nghề nghiệp, nổi bật ở \textit{Night Owl} (14.8\% so với 2.6\% ở \textit{Morning Lark}), dùng trên 150mg caffeine sau 17 giờ (18.1\%) và \textit{Healthcare / Shift Worker} (18.3\%), chưa điều chỉnh yếu tố gây nhiễu.
+    \item RQ3: Nhóm \textit{Severe} có trung vị tổng thời gian ngủ thấp hơn (3,59 giờ so với 8,23 giờ ở \textit{Optimal Recovery}) và độ trễ vào giấc cao hơn (72,9 so với 28,0 phút); nhóm biến giấc ngủ không dùng cho mô hình để tránh rò rỉ nhãn.
+    \item RQ4: Nhóm kết hợp TN3 đạt Accuracy CV cao nhất, nhưng chỉ hơn TN4 ablation \(0{.}0044\) điểm; Precision lớp \textit{Severe} đạt \(0{.}7708\) nhưng Recall \(0{.}5736\), bỏ sót khoảng 42.6\% mẫu thực tế.
+\end{itemize}
+
+Đóng góp chính là quy trình khảo sát, loại trừ biến có nguy cơ rò rỉ và so sánh mô hình minh bạch trên dữ liệu mô phỏng. Không dùng mô hình hiện tại để tư vấn sức khỏe cá nhân. Nếu ưu tiên phát hiện lớp \textit{Severe}, cần xem xét riêng cách tăng Recall và chấp nhận đánh đổi với Precision hoặc Accuracy.
+
+\section{Hạn chế của đề tài}
+
+Dữ liệu Kaggle được tạo bằng mô phỏng và chưa được tác giả công bố đầy đủ quy tắc gán nhãn. Tập holdout đã được xem trong quá trình phát triển nên kết quả không còn là đánh giá độc lập mới. Phân bố lớp mất cân bằng và tối ưu theo Accuracy khiến Recall của lớp \textit{Severe} chỉ đạt được \(0{.}5736\). Các phân tích EDA chỉ mang tính mô tả, chưa kiểm soát biến gây nhiễu, chưa giải thích được mức độ từng biến và không suy diễn ra nhân quả hay ứng dụng được trong lâm sàng.
+
+\section{Hướng nghiên cứu tiếp theo}
+
+Ưu tiên xác minh quy tắc tạo nhãn và đánh giá trên dữ liệu độc lập có nguồn gốc, định nghĩa rõ ràng. Sau đó cân nhắc kiểm định các liên hệ EDA đã có điều chỉnh yếu tố gây nhiễu, hiệu chỉnh lại ngưỡng hoặc trọng số theo mục tiêu và chi phí lỗi, cũng như bổ sung thêm phân tích giải thích cho mô hình.

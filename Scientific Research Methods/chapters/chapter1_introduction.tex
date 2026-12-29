@@ -1,0 +1,67 @@
+\chapter[Giới thiệu đề tài]{GIỚI THIỆU ĐỀ TÀI}
+
+\section{Lý do chọn đề tài}
+
+Giấc ngủ ảnh hưởng trực tiếp đến phục hồi thể chất, sự tập trung, trí nhớ và hiệu suất học tập, làm việc hằng ngày của chúng ta. Khi thời lượng ngủ thường xuyên thấp hơn nhu cầu của cơ thể, tình trạng nợ ngủ được hình thành và gây nên mệt mỏi, làm giảm khả năng tập trung.
+
+Trong đời sống hiện nay, thói quen dùng điện thoại trước khi ngủ như xem video, lướt mạng xã hội và nhắn tin, kết hợp với lượng caffeine buổi chiều tối, mức vận động thể chất và đồng hồ sinh học cá nhân đều có mối liên hệ đến giấc ngủ. Học máy cho phép chúng ta nhận diện các mẫu liên hệ trong bộ dữ liệu và xây dựng nên mô hình phân loại mức độ nợ ngủ từ các đặc trưng đầu vào phù hợp.
+
+Đề tài ``Ứng dụng học máy trong dự báo nợ ngủ từ thói quen sinh hoạt và sử dụng thiết bị số'' khai thác bộ dữ liệu \textit{Sleep Debt \& Screen Time: Late Night Phone Habits} trên Kaggle \cite{sleepdebt_kaggle}. Theo mô tả do tác giả dữ liệu công bố, đây là bộ dữ liệu mô phỏng, không phải mẫu khảo sát người thật. Nghiên cứu của đề tài gồm hai hướng là phân tích mô tả hành vi dùng điện thoại, thói quen sinh hoạt và chỉ số giấc ngủ, xây dựng mô hình phân loại chỉ từ các đặc trưng điện thoại và thói quen phù hợp.
+
+\section{Mục tiêu nghiên cứu}
+
+Mục tiêu tổng quát của đề tài là mô tả mối liên hệ giữa hành vi dùng điện thoại trước khi ngủ, thói quen sinh hoạt, chỉ số giấc ngủ và nhãn nợ ngủ, đồng thời xây dựng và so sánh mô hình phân loại từ từng nhóm đặc trưng riêng lẻ với nhóm kết hợp.
+
+Mục tiêu cụ thể bao gồm như sau:
+\begin{itemize}
+    \item Khảo sát cấu trúc, chất lượng và phân bố nhãn của bộ dữ liệu, phân tách rõ nhóm biến đầu vào và nhóm chỉ số giấc ngủ chỉ dùng cho phân tích khám phá.
+    \item Phân tích hành vi dùng điện thoại trước khi ngủ và thói quen sinh hoạt đối với các nhóm nợ ngủ.
+    \item So sánh các chỉ số giấc ngủ giữa các nhóm nhãn.
+    \item Xây dựng và so sánh mô hình học máy qua các nhóm đặc trưng riêng lẻ, nhóm kết hợp và phép thử ablation bằng kiểm định chéo.
+    \item Đánh giá mô hình bằng Accuracy, Macro-F1, Recall từng lớp, ma trận nhầm lẫn và các chỉ số thứ tự, đồng thời nêu rõ đánh đổi, hạn chế và hướng phát triển tiếp theo.
+\end{itemize}
+
+\section{Câu hỏi nghiên cứu}
+
+\begin{itemize}
+    \item \textbf{RQ1}: Hành vi sử dụng điện thoại trước khi ngủ có mối liên hệ như thế nào với mức độ nợ ngủ?
+    \item \textbf{RQ2}: Những thói quen sinh hoạt như sử dụng caffeine, hoạt động thể chất và kiểu sinh học có mối liên hệ như thế nào với mức độ nợ ngủ?
+    \item \textbf{RQ3}: Các chỉ số giấc ngủ có sự khác biệt như thế nào giữa các nhóm nợ ngủ?
+    \item \textbf{RQ4}: Việc sử dụng riêng từng nhóm đặc trưng và kết hợp nhiều nhóm đặc trưng có tạo ra sự khác biệt về hiệu quả dự báo mức độ nợ ngủ bằng học máy hay không?
+\end{itemize}
+
+\section{Đối tượng và phạm vi nghiên cứu}
+
+Đối tượng nghiên cứu: mối liên hệ giữa hành vi dùng điện thoại trước khi ngủ, thói quen sinh hoạt và chỉ số giấc ngủ với nhãn nợ ngủ, cùng khả năng phân loại đa lớp của các thuật toán học máy trên bộ dữ liệu đã chọn.
+
+Phạm vi nghiên cứu: 8.500 mẫu và 18 thuộc tính, được chia thành ba nhóm chính là
+\begin{itemize}
+    \item \textbf{Nhóm 1 -- Hành vi điện thoại}: \texttt{bedtime\_phone\_minutes}, \texttt{primary\_bedtime\_app}, \texttt{screen\_brightness\_pct}, \texttt{blue\_light\_filter\_active}.
+    \item \textbf{Nhóm 2 -- Thói quen sinh hoạt}: \texttt{caffeine\_\allowbreak post\_\allowbreak 5pm\_\allowbreak mg}, \texttt{physical\_\allowbreak activity\_\allowbreak min}, \texttt{chronotype}.
+    \item \textbf{Nhóm 3 -- Chỉ số giấc ngủ}: \texttt{total\_\allowbreak sleep\_\allowbreak hours}, \texttt{sleep\_\allowbreak latency\_\allowbreak min}, \texttt{deep\_\allowbreak sleep\_\allowbreak pct}, \texttt{rem\_\allowbreak sleep\_\allowbreak pct}, \texttt{morning\_\allowbreak alarm\_\allowbreak snoozes}, \texttt{next\_\allowbreak day\_\allowbreak fatigue\_\allowbreak score}.
+\end{itemize}
+
+Nhãn mục tiêu \texttt{sleep\_debt\_category} gồm bốn lớp lần lượt là \textit{Optimal Recovery}, \textit{Mild Deficit}, \textit{Moderate Debt} và \textit{Severe Sleep Debt}. Do công thức tạo nhãn chưa được công bố trên Kaggle, tên lớp chỉ phản ánh nhãn có sẵn của tập mô phỏng. Để tránh rò rỉ nhãn, mô hình đã loại \texttt{user\_id}, các chỉ số giấc ngủ/mệt mỏi và biến nhân khẩu học; ngoài ra holdout đã được xem trong quá trình phát triển nên kết quả chỉ mang tính khám phá.
+
+\section{Phương pháp nghiên cứu}
+
+Quy trình nghiên cứu gồm các bước:
+\begin{enumerate}[label=\arabic*.]
+    \item Kiểm tra cấu trúc, chất lượng và phân bố nhãn của dữ liệu mô phỏng.
+    \item Phân tích khám phá bằng thống kê mô tả, biểu đồ, tương quan Spearman và kiểm định Mann-Whitney U với kích thước ảnh hưởng rank-biserial; hiệu chỉnh Holm cho các kiểm định nhiều giả thuyết.
+    \item Chia dữ liệu một lần theo tỷ lệ 80/20, phân tầng theo nhãn với \texttt{random\_state=42}; chỉ dùng tập huấn luyện cho lựa chọn mô hình.
+    \item Đặt tiền xử lý trong pipeline theo từng fold; so sánh 12 tổ hợp gồm 4 nhóm đặc trưng và 3 mô hình bằng Stratified 5-fold CV, với Dummy prior làm baseline.
+    \item Dò siêu tham số bằng Stratified 3-fold CV trên tập huấn luyện, sau đó fit lại mô hình được chọn trên toàn bộ tập này.
+    \item Đánh giá mô hình và baseline trên holdout bằng Accuracy, Precision/Recall/F1 theo lớp, Macro-F1, ma trận nhầm lẫn, Ordinal MAE, Quadratic Weighted Kappa và khoảng tin cậy bootstrap 95\%; diễn giải kết quả như đánh giá khám phá vì holdout đã được xem trong quá trình phát triển.
+\end{enumerate}
+
+\section{Cấu trúc báo cáo}
+
+Cấu trúc báo cáo bao gồm năm chương nội dung chính:
+\begin{itemize}
+    \item \textbf{Chương 1. Giới thiệu đề tài:} trình bày lý do chọn đề tài, mục tiêu, câu hỏi nghiên cứu, phạm vi và phương pháp.
+    \item \textbf{Chương 2. Cơ sở lý thuyết và tổng quan nghiên cứu:} giới thiệu khái niệm, thuật toán và chỉ số đánh giá liên quan.
+    \item \textbf{Chương 3. Dữ liệu và phân tích khám phá:} mô tả bộ dữ liệu, kiểm tra chất lượng và trình bày các kết quả EDA.
+    \item \textbf{Chương 4. Xây dựng và đánh giá mô hình học máy:} mô tả thiết kế thực nghiệm, so sánh mô hình và thảo luận kết quả.
+    \item \textbf{Chương 5. Kết luận và kiến nghị:} tổng hợp phát hiện, hạn chế và hướng nghiên cứu tiếp theo của đề tài.
+\end{itemize}

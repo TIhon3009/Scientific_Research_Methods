@@ -1,0 +1,183 @@
+\chapter[Dữ liệu và phân tích khám phá]{DỮ LIỆU VÀ PHÂN TÍCH KHÁM PHÁ}
+
+\section{Mô tả bộ dữ liệu}
+
+Bộ dữ liệu \textit{Sleep Debt \& Screen Time: Late Night Phone Habits} từ Kaggle \cite{sleepdebt_kaggle} có 8.500 bản ghi và 18 thuộc tính. Tài liệu \textit{Collection Methodology} nêu dữ liệu được tạo bằng mô phỏng sinh lý và nhiễu ngẫu nhiên, không phải mẫu người thật và chưa công bố đầy đủ công thức tạo nhãn \texttt{sleep\_debt\_category}.
+
+\begin{table}[H]
+\centering
+\caption{Thông tin tổng quan bộ dữ liệu}
+\label{tab:dataset-overview}
+\begin{tabularx}{0.9\textwidth}{lX}
+\toprule
+Tên tệp & \texttt{screentime\_to\_sleep\_debt.csv} \\
+Số dòng & 8.500 \\
+Số cột & 18 \\
+Đơn vị quan sát & Bản ghi mô phỏng \\
+Nguồn dữ liệu & Kaggle \cite{sleepdebt_kaggle} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Kiểm tra chất lượng dữ liệu}
+
+Kiểm tra trên tệp CSV gốc cho thấy không có giá trị thiếu, dòng trùng lặp hoặc giá trị ngoài miền kiểm tra; toàn bộ 8.500 bản ghi được giữ nguyên.
+
+\begin{table}[H]
+\centering
+\caption{Tổng hợp chất lượng dữ liệu}
+\label{tab:data-quality}
+\begin{tabularx}{0.9\textwidth}{Xrr}
+\toprule
+Tiêu chí & Trước xử lý & Sau xử lý \\
+\midrule
+Số dòng & 8.500 & 8.500 \\
+Số ô thiếu & 0 & 0 \\
+Số dòng trùng & 0 & 0 \\
+Giá trị ngoài miền đã kiểm tra & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Thống kê mô tả}
+
+Phân bố nhãn của bộ dữ liệu gồm \textit{Moderate Debt} 4462 mẫu (52.5\%), \textit{Mild Deficit} 2004 mẫu (23.6\%), \textit{Optimal Recovery} 1387 mẫu (16.3\%) và \textit{Severe Sleep Debt} 647 mẫu (7.6\%).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{01_phan_bo_nhom_no_ngu.png}
+\caption{Phân bố nhãn nợ ngủ trong bộ dữ liệu mô phỏng}
+\label{fig:target-distribution}
+\end{figure}
+
+\section{Phân tích các mối liên hệ trong dữ liệu}
+
+\subsection{Tương quan giữa thời lượng dùng điện thoại và giấc ngủ}
+
+Khảo sát \texttt{bedtime\_\allowbreak phone\_\allowbreak minutes} bằng biểu đồ phân tán. Đối chiếu với \texttt{sleep\_\allowbreak latency\_\allowbreak min} và \texttt{total\_\allowbreak sleep\_\allowbreak hours} bằng Spearman (\(n=8.500\)), hiệu chỉnh Holm cho hai kiểm định.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{03_dien_thoai_va_chi_so_giac_ngu.png}
+\caption{Mối liên hệ giữa thời lượng dùng điện thoại và chỉ số giấc ngủ}
+\label{fig:phone-sleep}
+\end{figure}
+
+\noindent\textbf{Kết quả:} Thời lượng dùng điện thoại tương quan thuận mạnh với độ trễ vào giấc (\(\rho = 0{.}8296\)) và tương quan nghịch với tổng thời gian ngủ (\(\rho = -0{.}5254\)), đều có \(p_{\text{Holm}} < 10^{-300}\). Liên hệ mạnh này phản ánh quy luật trong dữ liệu mô phỏng.
+
+\subsection{Thời lượng dùng điện thoại theo nhãn nợ ngủ}
+
+Đối chiếu \texttt{bedtime\_phone\_minutes} theo bốn nhóm nhãn (RQ1) và theo từng khoảng thời lượng để xem tỷ lệ nhãn \textit{Severe Sleep Debt}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{04_thoi_luong_dien_thoai_theo_nhom.png}
+\caption{Thời lượng dùng điện thoại trước khi ngủ theo nhãn}
+\label{fig:phone-by-label}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Tỷ lệ nhãn Severe theo khoảng thời lượng dùng điện thoại}
+\label{tab:severe-by-phone}
+\begin{tabular}{lrrr}
+\toprule
+Thời lượng (phút) & Số bản ghi & Số nhãn Severe & Severe trong nhóm \\
+\midrule
+0-30 & 2.051 & 3 & 0.15\% \\
+31-60 & 3.038 & 25 & 0.82\% \\
+61-90 & 1.866 & 115 & 6.16\% \\
+91-120 & 907 & 154 & 16.98\% \\
+Trên 120 & 638 & 350 & 54.86\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Diễn giải:} Tỷ lệ nhãn \textit{Severe} tăng từ 0.15\% ở nhóm 0-30 phút lên 54.86\% ở nhóm trên 120 phút, nhất quán với tương quan giữa thời lượng dùng điện thoại và các chỉ số giấc ngủ nhưng chưa rõ đầy đủ quy tắc sinh nhãn.
+
+\subsection{Chỉ số giấc ngủ giữa các nhóm nhãn}
+
+Mô tả các chỉ số giấc ngủ theo bốn nhãn (RQ3); nhóm biến này không được đưa vào mô hình dự báo do gần nhãn và có nguy cơ gây rò rỉ thông tin.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{09_chi_so_giac_ngu_theo_nhom.png}
+\caption{Các chỉ số giấc ngủ theo nhóm nợ ngủ}
+\label{fig:sleep-by-label}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Trung vị một số chỉ số giấc ngủ theo nhãn}
+\label{tab:sleep-by-label}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}rrrr}
+\toprule
+Nhãn & \shortstack{Độ trễ vào giấc\\(phút)} & \shortstack{Tổng thời gian ngủ\\(giờ)} & \shortstack{Deep sleep\\(\%)} & REM (\%) \\
+\midrule
+Optimal Recovery & 28,0 & 8,23 & 22.4 & 19.2 \\
+Mild Deficit & 33,4 & 7,21 & 22.3 & 19.2 \\
+Moderate Debt & 40,7 & 5,66 & 21.8 & 19.2 \\
+Severe Sleep Debt & 72,9 & 3,59 & 19.2 & 18.4 \\
+\bottomrule
+\end{tabular}
+\normalsize
+\end{table}
+
+\noindent\textbf{Diễn giải:} Từ \textit{Optimal Recovery} đến \textit{Severe Sleep Debt}, trung vị độ trễ vào giấc tăng và tổng thời gian ngủ giảm rõ, trong khi tỷ lệ REM lại chênh lệch ít hơn.
+
+\subsection{Độ sáng, bộ lọc ánh sáng xanh và pha ngủ}
+
+Đối chiếu chỉ số ngủ sâu \texttt{deep\_\allowbreak sleep\_\allowbreak pct} và ngủ REM \texttt{rem\_\allowbreak sleep\_\allowbreak pct} theo trạng thái bộ lọc \texttt{blue\_\allowbreak light\_\allowbreak filter\_\allowbreak active}.
+
+Kiểm định bằng Mann-Whitney U và rank-biserial, sử dụng hiệu chỉnh Holm. Tính thêm tương quan giữa độ sáng màn hình (\texttt{screen\_\allowbreak brightness\_\allowbreak pct}) và các pha ngủ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{07_pha_ngu_theo_bo_loc_anh_sang_xanh.png}
+\caption{Tỷ lệ ngủ sâu theo trạng thái bộ lọc ánh sáng xanh}
+\label{fig:blue-filter}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{08_do_sang_va_pha_ngu.png}
+\caption{Tương quan giữa độ sáng màn hình và tỷ lệ các pha ngủ}
+\label{fig:brightness-sleep}
+\end{figure}
+
+\noindent\textbf{Kết quả:} Nhóm bật bộ lọc ánh sáng có trung vị deep sleep là 22.2\%, so với 21.5\% ở nhóm tắt (\(p_{\text{Holm}} = 1{.}85\times 10^{-23}\), rank-biserial \(= -0{.}1261\)); REM đều có trung vị 19.1\% (\(p_{\text{Holm}} = 0{.}795\)). Độ sáng tương quan yếu với deep sleep (\(\rho = -0{.}1392\), \(p_{\text{Holm}} = 9{.}66\times 10^{-38}\)) và gần như không tương quan với REM (\(\rho = 0{.}0028\), \(p_{\text{Holm}} = 0{.}797\)); có ý nghĩa thống kê nhưng mức độ ảnh hưởng nhỏ.
+
+\subsection{Caffeine, hoạt động và nhóm nợ ngủ}
+
+So sánh mô tả \texttt{caffeine\_post\_5pm\_mg} và \texttt{physical\_activity\_min} theo nhãn nợ ngủ (RQ2), chưa điều chỉnh các yếu tố khác.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{06_caffeine_va_hoat_dong_theo_nhom.png}
+\caption{Caffeine sau 17 giờ và hoạt động thể chất theo nhóm nợ ngủ}
+\label{fig:lifestyle}
+\end{figure}
+
+\noindent\textbf{Kết quả:} Trung vị caffeine sau 17 giờ bằng 0 ở ba nhóm \textit{Optimal}, \textit{Mild} và \textit{Moderate}, nhưng là 25mg ở nhóm \textit{Severe}; trung vị hoạt động thể chất dao động khoảng từ 32-36 phút. Nhóm dùng trên 150mg caffeine sau 5 giờ chiều có tỷ lệ nhãn \textit{Severe} là 18.1\%, so với 6\% ở nhóm không dùng caffeine.
+
+\subsection{So sánh theo nghề nghiệp, ứng dụng và kiểu sinh học}
+
+Chuẩn hóa tỷ lệ nhãn trong từng hạng mục của \texttt{primary\_bedtime\_app}, \texttt{chronotype} và nghề nghiệp (RQ2).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{05_ung_dung_va_kieu_sinh_hoc.png}
+\caption{Phân bố nhãn theo ứng dụng và kiểu sinh học}
+\label{fig:app-chronotype}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{10_nghe_nghiep_va_nhom_no_ngu.png}
+\caption{Phân bố nhãn theo loại hình nghề nghiệp}
+\label{fig:occupation}
+\end{figure}
+
+\noindent\textbf{Kết quả:} Tỷ lệ \textit{Severe} cao nhất xuất hiện ở \textit{TikTok / Reels} (10.8\%) và \textit{Night Owl} (14.8\%). Nhóm \textit{Healthcare / Shift Worker} có tỷ lệ \textit{Severe} là 18.3\% (so với 5.7-6.9\% ở các nghề khác). Giao nhóm \textit{Healthcare / Shift Worker} và \textit{Night Owl} có 97/302 bản ghi \textit{Severe} (32.1\%); \textit{Night Owl} dùng \textit{TikTok / Reels} có 126/619 bản ghi \textit{Severe} (20.4\%). Đây là quan sát khám phá, chưa kiểm định tương tác hay điều chỉnh nhiễu.
+
+\noindent\textbf{Tổng hợp kết quả:} RQ1 ghi nhận tỷ lệ nhãn \textit{Severe} tăng theo thời lượng dùng điện thoại; RQ2 ghi nhận chênh lệch theo caffeine, \textit{chronotype}, nghề nghiệp và ứng dụng; RQ3 cho thấy độ trễ vào giấc, tổng thời gian ngủ và một số pha ngủ khác nhau giữa các nhãn. Kết quả phản ánh dữ liệu mô phỏng chưa công bố đầy đủ quy tắc tạo nhãn, không chứng minh nhân quả và không thay thế đánh giá độc lập.

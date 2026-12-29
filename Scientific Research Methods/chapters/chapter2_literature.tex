@@ -1,0 +1,55 @@
+\chapter[Cơ sở lý thuyết và tổng quan nghiên cứu]{CƠ SỞ LÝ THUYẾT VÀ TỔNG QUAN NGHIÊN CỨU}
+
+\section{Giấc ngủ và nợ ngủ}
+
+Giấc ngủ hỗ trợ ta phục hồi thể chất, điều hòa thần kinh và củng cố trí nhớ. Thời lượng, độ trễ vào giấc và cấu trúc các pha ngủ là những khía cạnh thường được dùng để mô tả giấc ngủ. Người trưởng thành khỏe mạnh thường được khuyến nghị ngủ ít nhất 7 giờ mỗi đêm \cite{watson2015}. Nợ ngủ chỉ sự thiếu hụt thời lượng ngủ tích lũy so với nhu cầu cá nhân. Trong nghiên cứu này, bốn mức của \texttt{sleep\_debt\_category} được xem là nhãn có sẵn của dữ liệu mô phỏng.
+
+\section{Các yếu tố liên quan đến giấc ngủ}
+
+\subsection{Hành vi sử dụng điện thoại trước khi đi ngủ}
+
+Sử dụng điện thoại gần giờ ngủ có thể liên quan đến việc trì hoãn giờ ngủ và rút ngắn thời gian nghỉ ngơi \cite{exelmans2016}. Ánh sáng từ thiết bị vào buổi tối cũng có thể ảnh hưởng nhịp sinh học \cite{chang2015}. Các biến được khảo sát gồm thời lượng sử dụng, ứng dụng chính, độ sáng màn hình và trạng thái bộ lọc ánh sáng xanh. Do dữ liệu là mô phỏng, các liên hệ quan sát được không đủ để kết luận quan hệ nhân quả.
+
+\subsection{Thói quen sinh hoạt}
+
+Nghiên cứu khảo sát lượng caffeine được sử dụng sau 5 giờ chiều, thời lượng hoạt động thể chất và kiểu sinh học như các đặc trưng hành vi có thể liên quan đến nhãn. Phân tích các biến này chỉ mang tính mô tả; không điều chỉnh đầy đủ yếu tố gây nhiễu và không suy rộng thành kết luận nhân quả.
+
+\subsection{Các chỉ số phản ánh chất lượng giấc ngủ}
+
+Phân tích khám phá xem xét tổng thời gian ngủ, độ trễ vào giấc, tỷ lệ ngủ sâu và REM, số lần hoãn báo thức và điểm mệt mỏi ngày hôm sau. Các biến này dùng để mô tả khác biệt giữa các nhóm nhãn, không đưa vào mô hình dự báo vì có thể mang thông tin gần với cách tạo nhãn và gây rò rỉ dữ liệu.
+
+\section{Phương pháp phân tích và đánh giá mô hình}
+
+\subsection{Phương pháp phân tích và mô hình học máy}
+
+Phân tích khám phá sử dụng tương quan hạng Spearman, kiểm định Mann-Whitney U, kích thước ảnh hưởng rank-biserial và hiệu chỉnh Holm cho các kiểm định nhiều giả thuyết. Ba mô hình phân loại được so sánh:
+\begin{itemize}
+    \item Logistic Regression: mô hình tuyến tính đa lớp, dùng làm phương pháp cơ sở.
+    \item Decision Tree: mô hình cây có khả năng mô tả quan hệ phi tuyến nhưng có nguy cơ quá khớp.
+    \item Random Forest: tập hợp nhiều cây trên mẫu bootstrap nhằm tăng độ ổn định \cite{breiman2001}.
+\end{itemize}
+
+\subsection{Các chỉ số đánh giá mô hình}
+
+Với \(N\) quan sát thuộc \(K\) lớp, các chỉ số phân loại được tính theo cách one-vs-rest cho từng lớp \(k\):
+\begin{equation}
+\begin{aligned}
+\text{Accuracy}
+    &= \frac{\displaystyle\sum_{i=1}^{N}\mathbf{1}(\hat{y}_i=y_i)}{N}, \\
+\text{Precision}_k
+    &= \frac{TP_k}{TP_k+FP_k}, \\
+\text{Recall}_k
+    &= \frac{TP_k}{TP_k+FN_k}, \\
+\text{F1-score}_k
+    &= 2\,\frac{\text{Precision}_k\,\text{Recall}_k}
+                 {\text{Precision}_k+\text{Recall}_k}, \\
+\text{Macro-F1}
+    &= \frac{1}{K}\sum_{k=1}^{K}\text{F1-score}_k.
+\end{aligned}
+\end{equation}
+
+Trong đó, \(y_i\) và \(\hat{y}_i\) lần lượt là nhãn thật và nhãn dự đoán; \(\mathbf{1}(\cdot)\) bằng 1 khi điều kiện trong ngoặc đúng và bằng 0 trong trường hợp còn lại. Với lớp \(k\), \(TP_k\), \(FP_k\) và \(FN_k\) lần lượt là số dự đoán dương tính đúng, dương tính giả và âm tính giả. Accuracy là tiêu chí chính; Macro-F1 và Precision, Recall theo lớp giúp đánh giá hiệu quả phân loại giữa các lớp. Ordinal MAE và Quadratic Weighted Kappa phản ánh sai lệch thứ tự giữa các mức nhãn. Khoảng tin cậy 95\% bootstrap phân tầng biểu thị độ biến thiên của ước lượng chỉ số qua các mẫu bootstrap; đây là mức độ bất định của ước lượng, không phải một chỉ số hiệu quả theo lớp hay chỉ số sai lệch thứ tự. Trong phân loại đa lớp một nhãn, micro-F1 bằng Accuracy.
+
+\section{Nghiên cứu liên quan và tổng kết}
+
+Các nghiên cứu trước đề cập đến mối liên hệ giữa sử dụng điện thoại trước khi ngủ và giấc ngủ \cite{exelmans2016}, tác động của ánh sáng buổi tối \cite{chang2015}, khuyến nghị thời lượng ngủ \cite{watson2015}, cũng như các công cụ đánh giá chất lượng giấc ngủ \cite{buysse1989}. Trên cơ sở đó, nghiên cứu này tập trung mô tả dữ liệu mô phỏng, loại trừ các biến ngủ khỏi đầu vào và đánh giá mô hình bằng kiểm định chéo trước khi trình bày kết quả ở các chương tiếp theo.
